@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1a1a2e">
+  <meta name="theme-color" content="#F4F5F7">
   <title>Install BombGuard</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/theme-switch.css">
+  <script src="/theme.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -144,9 +146,16 @@
     }
 
     footer a { color: var(--text-secondary); text-decoration: none; }
+
+    /* Light theme: white on the deepened steel blue (the light page grey falls short of AA). */
+    [data-theme='light'] .btn:not(.secondary),
+    [data-theme='light'] .ios-step .num { color: #fff; }
+    [data-theme='light'] .icon { box-shadow: 0 8px 28px rgba(38, 114, 168, 0.22); }
   </style>
 </head>
 <body>
+
+  <div class="theme-switch-corner" data-theme-switch></div>
 
   <img src="/icon.png" class="icon" alt="BombGuard">
   <h1>BOMBGUARD</h1>

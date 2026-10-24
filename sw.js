@@ -1,5 +1,5 @@
 const CACHE = 'bombguard-v17';
-const ASSETS = ['/', '/theme.css'];
+const ASSETS = ['/', '/theme.css', '/theme.js', '/theme-switch.css'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));

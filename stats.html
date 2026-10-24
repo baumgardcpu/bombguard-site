@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F4F5F7">
   <title>BombGuard — Stats</title>
   <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/theme-switch.css">
+  <script src="/theme.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,7 +107,7 @@
     }
 
     th {
-      background: var(--bg-base);
+      background: var(--bg-sunken);
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -243,7 +246,7 @@
     }
     .signin input[type="password"] {
       width: 100%;
-      background: var(--bg-base);
+      background: var(--bg-sunken);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
@@ -256,9 +259,18 @@
     .signin .msg { min-height: 1.2rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--danger); text-align: center; }
 
     [hidden] { display: none !important; }
+
+    /* Light theme: white on the deepened steel blue; skeleton shimmer in ink, not white. */
+    [data-theme='light'] .refresh-btn { color: #fff; }
+    [data-theme='light'] .bone {
+      background: linear-gradient(90deg, rgba(23,32,46,0.06) 25%, rgba(23,32,46,0.12) 45%, rgba(23,32,46,0.06) 65%);
+      background-size: 300% 100%;
+    }
   </style>
 </head>
 <body>
+
+<div class="theme-switch-corner" data-theme-switch></div>
 
 <header>
   <img src="/icon.png" alt="BombGuard">

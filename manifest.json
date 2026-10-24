@@ -4,8 +4,8 @@
   "description": "The BombGuard App Hub",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#1a1a2e",
+  "background_color": "#E6E8EB",
+  "theme_color": "#F4F5F7",
   "orientation": "portrait-primary",
   "icons": [
     {

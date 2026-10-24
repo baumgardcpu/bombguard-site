@@ -1,0 +1,40 @@
+/* Sun/moon switch shared by the hub pages (filled in by /theme.js). Same look
+   as BogeyBomb's .theme-switch. The hub has no profile link, so it sits in the
+   top-right corner of each page. */
+.theme-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-glass);
+}
+.theme-switch button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.theme-switch button:hover { color: var(--text-primary); }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
+.theme-switch button.active {
+  background: var(--bg-elevated);
+  color: var(--accent-secondary);
+  box-shadow: var(--shadow);
+}
+.theme-switch-corner {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  z-index: 10;
+}
+@media (max-width: 720px) {
+  .theme-switch button { width: 28px; }
+}
