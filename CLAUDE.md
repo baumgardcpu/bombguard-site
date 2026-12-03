@@ -27,5 +27,15 @@ leaderboard (`api/scores.js`, Upstash Redis):
   executable by `service_role` only). Not linked from the hub; owner bookmarks it.
   `supabase/` is excluded from both deploys (`.vercelignore`, `wrangler.jsonc`).
 
+## Light / dark theme
+Light by default, dark one tap away (root `CLAUDE.md` → Design System). `theme.js`
+(blocking `<script>` in each page's `<head>`, localStorage `bombguard-theme`) sets
+`<html data-theme>`, `color-scheme` and `theme-color` before paint and fills the
+sun/moon switch into `[data-theme-switch]` (styles in `theme-switch.css`; top-right
+corner, since the hub has no profile link). `theme.css` is a verbatim copy of the
+root file. Hard-coded dark colours get a `[data-theme='light']` override in the
+page's `<style>`. Copied sub-apps (`boston-tea-party/`, `comic-book/`, `sodumb/`)
+don't load `theme.js`, so they stay on the dark `:root` palette.
+
 This app hosts sub-apps — keep iframe sandboxing/routing tight. After web changes,
 bump the SW cache version and `npx cap sync` for BombGuardApp.

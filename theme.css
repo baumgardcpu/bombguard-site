@@ -1,24 +1,41 @@
 /* ============================================================================
    BombGuard ecosystem — canonical design tokens (single source of truth)
    ----------------------------------------------------------------------------
-   Dark-mode only. Bold, high-contrast, game-inspired. See CLAUDE.md
-   "Design System" for the rationale.
+   Two modes, same token names. LIGHT is the default look for every app
+   (readable outdoors and on phones; chosen 2026-10-24); DARK is the original
+   BombGuard house style — bold, high-contrast, game-inspired — and is one tap
+   away on each app's sun/moon switch. See CLAUDE.md "Design System".
 
-   How apps consume this:
-   - CSS-variable apps (Social Media App, holgry): copy this file into `src/`
-     and import it once in the entry module BEFORE the app's own stylesheet,
-     then reference the vars (or alias local names to them).
-   - Tailwind apps (HaulHero, BombStream): mirror these hex values in
-     `tailwind.config.js` under `theme.extend.colors.brand` and keep them in
-     sync with this file.
+   How the mode is chosen (identical in every app — BogeyBomb's
+   src/lib/theme.js is the reference implementation):
+   - The app sets <html data-theme="light|dark"> BEFORE first render
+     (default "light"; a saved choice in localStorage "<app>-theme" wins),
+     sets `color-scheme` to match, and updates <meta name="theme-color">.
+   - A sun/moon switch sits in the top bar beside the profile/avatar link,
+     showing both options with the current one lit.
+
+   How apps consume the tokens:
+   - CSS-variable apps (hub, Social Media App, holgry, BogeyBomb): copy this
+     file into the app and import/link it FIRST, then reference the vars.
+     Anything hard-coded to a dark colour needs a [data-theme='light']
+     override (or better: switch it to a token).
+   - Tailwind apps (HaulHero, BombStream): point brand colours at these CSS
+     variables (e.g. `brand.base: 'var(--bg-base)'`) and load this file, or
+     mirror both palettes with Tailwind's `darkMode: ['selector',
+     '[data-theme="dark"]']`. Keep values identical to this file.
+   - Things drawn on imagery (maps, game canvases, hole drawings) may stay
+     dark in both modes.
 
    Keep this file and every copy/mirror identical to the values below.
    ============================================================================ */
 
+/* ---------- Dark (house style) — also the fallback when data-theme is unset ---------- */
 :root {
   /* Core palette */
   --bg-base:          #1A1A2E; /* page background            */
   --bg-elevated:      #16213E; /* cards, panels, surfaces     */
+  --bg-sunken:        #12122A; /* inputs, wells, table heads  */
+  --bg-highlight:     #12122A; /* stat strips, chat bubbles   */
   --accent-primary:   #4A9FD4; /* steel blue — primary accent */
   --accent-secondary: #FFB347; /* warm orange — secondary     */
   --text-primary:     #F0F0F0;
@@ -34,4 +51,24 @@
   --radius-sm: 8px;
   --shadow:    0 4px 24px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Light (default) — soft neutral greys, accents deepened for contrast on light ---------- */
+:root[data-theme='light'] {
+  --bg-base:          #E6E8EB; /* page: a visible light grey               */
+  --bg-elevated:      #F4F5F7; /* cards, panels, top bar: lighter grey      */
+  --bg-sunken:        #EBEDF0; /* inputs, wells, table heads                */
+  --bg-highlight:     #DFE4EA; /* stat strips, chat bubbles: hint of blue   */
+  --accent-primary:   #2672A8; /* steel blue, deepened                      */
+  --accent-secondary: #D9731A; /* warm orange, deepened                     */
+  --text-primary:     #17202E;
+  --text-secondary:   #5D6778;
+  --border-glass:     rgba(23, 32, 46, 0.12);
+  --surface-tint:     rgba(38, 114, 168, 0.07);
+
+  --accent-primary-hover: #1F5F8C;
+  --danger:  #C62835;
+  --success: #1A8A4C;
+  --shadow:    0 2px 10px rgba(23, 32, 46, 0.08);
+  --shadow-lg: 0 8px 28px rgba(23, 32, 46, 0.14);
 }
