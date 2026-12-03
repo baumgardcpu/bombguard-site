@@ -1103,12 +1103,12 @@ function spawnChest() {
 
 function startGame() {
   player = new PlayerObj();
-  const startLevel = parseInt(new URLSearchParams(window.location.search).get("level")) || 1;
-  currentLevel = startLevel;
+  // Always level 1: scores post to the public leaderboard, so no start-level override.
+  currentLevel = 1;
   redcoatsKilled = 0;
   gameState = "transition";
   transitionTimer = 2.5;
-  resetLevel(startLevel);
+  resetLevel(1);
 }
 
 function pointInRect(px, py, r) {
