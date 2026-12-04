@@ -51,6 +51,13 @@
   --radius-sm: 8px;
   --shadow:    0 4px 24px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.8);
+
+  /* Typography — same in both modes. Each app loads the families with this
+     <link> (and allows fonts.googleapis.com / fonts.gstatic.com in its CSP):
+     https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap */
+  --font-display: 'Rajdhani', 'Exo 2', system-ui, sans-serif; /* headings, big numbers   */
+  --font-ui:      'Exo 2', system-ui, sans-serif;             /* buttons, labels, nav     */
+  --font-body:    'Nunito', system-ui, sans-serif;            /* paragraphs, form text    */
 }
 
 /* ---------- Light (default) — soft neutral greys, accents deepened for contrast on light ---------- */
