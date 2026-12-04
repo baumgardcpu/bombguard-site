@@ -1,4 +1,4 @@
-const CACHE = 'bombguard-v17';
+const CACHE = 'bombguard-v18';
 const ASSETS = ['/', '/theme.css', '/theme.js', '/theme-switch.css'];
 
 self.addEventListener('install', e => {
